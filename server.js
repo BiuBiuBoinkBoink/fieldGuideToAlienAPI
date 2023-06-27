@@ -8,5 +8,11 @@ app.use(cors())
 
 const aliens = {}
 
+app.get('/', (request, response) => {
+    response.sendFile(__dirname + '/index.html')
+})
 
+app.get('/api/:alienName', (request, response) => {
+    request.params.alienName.toLowerCase()
+})
 
